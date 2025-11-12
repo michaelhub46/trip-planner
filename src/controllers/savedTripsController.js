@@ -1,6 +1,17 @@
 
+/**
+ * Factory to create SavedTrips controller handlers.
+ * @param {import('../services/tripService')} tripService - TripService instance
+ * @param {import('../services/savedTripService')} savedTripService - SavedTripService instance
+ * @returns {{ saveTrip: function(Request, Response): Promise<void>, getSavedTrips: function(Request, Response): Promise<void>, deleteSavedTrip: function(Request, Response): Promise<void> }}
+ */
 function createSavedTripsController(tripService, savedTripService) {
   return {
+    /**
+     * Save a trip by trip_id and notes.
+     * @param {import('express').Request} req
+     * @param {import('express').Response} res
+     */
     saveTrip: async (req, res) => {
       try {
         const { trip_id, notes } = req.body;
@@ -14,6 +25,11 @@ function createSavedTripsController(tripService, savedTripService) {
         res.status(500).json({ error: 'Internal server error' });
       }
     },
+    /**
+     * Get all saved trips.
+     * @param {import('express').Request} req
+     * @param {import('express').Response} res
+     */
     getSavedTrips: async (req, res) => {
       try {
         const trips = await savedTripService.getSavedTrips();
@@ -22,6 +38,11 @@ function createSavedTripsController(tripService, savedTripService) {
         res.status(500).json({ error: 'Internal server error' });
       }
     },
+    /**
+     * Delete a saved trip by id.
+     * @param {import('express').Request} req
+     * @param {import('express').Response} res
+     */
     deleteSavedTrip: async (req, res) => {
       try {
         const { id } = req.params;
