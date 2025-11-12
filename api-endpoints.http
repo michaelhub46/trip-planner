@@ -1,0 +1,58 @@
+### Test Third Party Trips API
+@tripsApiKey = QflgWnaJwf7Kfx9GQ6U2h6lo1Qef7X0CduHnDAXc
+@tripsApiUrl = https://z0qw1e7jpd.execute-api.eu-west-1.amazonaws.com/default
+
+GET {{tripsApiUrl}}/trips
+x-api-key: {{tripsApiKey}}
+###
+GET {{tripsApiUrl}}/trips?origin=PEK&destination=ATL
+x-api-key: {{tripsApiKey}}
+
+
+
+
+
+### Test Local Trip Planner API
+@localUrl = http://localhost:3000/api
+
+### Trip Search Endpoints
+
+###
+# Search trips with origin and destination
+GET {{localUrl}}/trips?origin=PEK&destination=ATL
+
+###
+# Search trips with origin, destination and sort by cheapest
+GET {{localUrl}}/trips?origin=PEK&destination=ATL&sort_by=cheapest
+
+###
+# Search trips with origin, destination and sort by fastest
+GET {{localUrl}}/trips?origin=PEK&destination=ATL&sort_by=fastest
+
+### Saved Trips Endpoints
+# Get all saved trips
+GET {{localUrl}}/saved-trips
+
+###
+# Save a trip with notes
+POST {{localUrl}}/saved-trips
+Content-Type: application/json
+
+{
+  "trip_id": "3c90af1b-a2e6-4f81-9206-fae180a3714f",
+  "notes": "Great flight with good timing"
+}
+
+###
+# Delete a saved trip
+DELETE {{localUrl}}/saved-trips/1
+
+
+
+### Sync Endpoints
+# Trigger manual sync
+POST {{localUrl}}/sync/trigger
+
+###
+# Get sync status
+GET {{localUrl}}/sync/status
